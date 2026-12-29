@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>삐쭉이 카페</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#061a22;touch-action:none;overscroll-behavior:none}
+body{font-family:system-ui,sans-serif;color:#fffbeb;text-align:center;letter-spacing:-.04em}
+#shop{position:relative;width:100%;height:100%;background:radial-gradient(ellipse at 50% 32%,#154250,#051a23 65%);font-size:min(4vw,2.5dvh)}
+#head{position:absolute;inset:0 0 47%;transform-origin:50% 92%;display:grid;grid-template-rows:32% 68%;justify-items:center}
+#cap{height:100%;width:95%;overflow:visible}
+#face{width:98%;height:100%;overflow:visible;transition:transform .25s}
+#apron{position:absolute;left:0;top:48%;width:100%;height:52%}
+#bubble{position:absolute;top:57%;left:5%;width:90%;height:19%;background:#fff8e8;border-radius:5vw;color:#12382f;display:grid;place-items:center;font-weight:780;letter-spacing:-.055em;font-size:1.33em;line-height:1.37;white-space:pre-line;box-shadow:0 .26em 0 #06493655}
+#bubble:before{content:"";position:absolute;top:-1.8dvh;left:45%;width:10%;height:2.3dvh;background:inherit;clip-path:polygon(50% 0,100% 100%,0 100%)}
+#below{position:absolute;top:78%;height:21%;width:100%;display:grid;place-items:center}
+#sign{font-weight:800;font-size:1.31em;letter-spacing:.01em}
+#sign small{display:block;margin-top:.65em;font-size:.48em;letter-spacing:.31em;color:#b6e5ce}
+#sign:before{content:"";display:block;width:1.6em;height:.1em;background:#e9c88a;margin:0 auto .55em;border-radius:1em}
+#offer,#pay,#bill{width:88%;height:100%;display:flex;align-items:center;justify-content:space-evenly;gap:2vw;text-align:left}
+#offer svg,#pay svg{height:94%;width:33%;flex:none}
+#offer b,#pay b{font-size:1.15em;display:block;letter-spacing:-.06em}
+#offer strong{display:block;color:#ffe39e;font-size:1.38em;margin-top:.16em}
+#offer small,#pay small{display:block;color:#bef2db;font-size:.79em;margin:.28em 0}
+#pay{width:94%;justify-content:space-between;padding-left:4vw}
+#pay svg{width:40%}
+#bill{height:95%;background:#fffbef;color:#1b3a31;border-radius:.4em .4em 0 0;display:block;padding:.66em 1em;line-height:1.3;box-shadow:0 0 1em #00372155}
+#bill small{font-size:.72em;color:#486559}
+#bill div{display:flex;justify-content:space-between;font-size:.88em;margin:.45em 0}
+#bill strong{display:flex;justify-content:space-between;border-top:.07em dashed #8ca89a;padding-top:.25em;font-size:1.17em}
+[hidden]{display:none!important}
+.lid,.eye,.blush,#eyes{transform-box:fill-box;transform-origin:center}
+.lid{animation:blink 4.6s infinite}
+.eye,.blush,#eyes{transition:transform .22s,opacity .2s}
+.arc{opacity:0}
+.blush{opacity:.43}
+[data-face=welcome] .eye,[data-face=smile] .eye,[data-face=thanks] .eye{opacity:0;transform:scaleY(.08)}
+[data-face=welcome] .arc,[data-face=smile] .arc,[data-face=thanks] .arc{opacity:1}
+[data-face=welcome] .blush,[data-face=smile] .blush,[data-face=thanks] .blush{opacity:1}
+[data-face=thanks] #face{transform:translateY(3%) scale(.95)}
+[data-face=think] #eyes{transform:translate(24px,-18px) scale(.86)}
+[data-face=surprise] .eye{transform:scale(1.13,1.03)}
+[data-face=surprise] #face{transform:rotate(6deg) translateY(-3%)}
+[data-face=smile] #face{transform:rotate(-4deg)}
+[data-face=listen] #face{transform:translateY(1%)}
+[data-face=thanks] .arc{stroke-width:32px}
+@keyframes blink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.045)}}
+@keyframes bow{0%,100%{transform:perspective(130vw) rotateX(0)}45%,56%{transform:perspective(130vw) translateY(6%) rotateX(-14deg) scale(.94)}}
+@keyframes nod{50%{transform:translateY(4%) scaleY(.95)}}
+@keyframes arrive{from{transform:translateY(.28em);opacity:.7}}
+@media(prefers-reduced-motion:reduce){.lid{animation:none}}
+#offer {width:92%;background:white;height:96%;color:#0c4034;border-radius:1em;gap:.45em;justify-content:start;padding:0 .6em 0 .18em}
+#offer img{height:96%;max-width:42%;object-fit:contain;border-radius:1em}
+#offer small{color:#017458;font-weight:750}
+#offer strong{color:#0c5644;font-size:1.15em}
+#offer b{font-size:1.08em}
+#offer em{font-size:.69em;display:block;font-style:normal;color:#544835;line-height:1.2;word-break:keep-all;margin:.2em 0}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+#openMenu,#mic{position:absolute;z-index:3;top:2.4%;height:2.6em;width:2.6em;border-radius:50%;background:#123f42;color:#b2f0dc;display:grid;place-items:center}
+#openMenu{left:4%}#mic{right:4%}
+#openMenu svg,#mic svg{width:65%;height:65%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#mic[aria-pressed=true]{background:#ef9766;color:#122c2a;box-shadow:0 0 0 .2em #ffd697}
+#board{position:absolute;inset:0;z-index:4;background:#073b32;padding:2dvh 3.4vw;display:grid;grid-template-rows:8% 84% 8%}
+#board header{display:flex;align-items:center;justify-content:space-between;padding:0 .2em;font-weight:750;font-size:1.28em}
+#board button{background:none}
+#grid{display:grid;grid-template:repeat(5,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:1.1dvh 1.6vw}
+#grid button{display:flex;align-items:center;text-align:left;padding:0 .25em 0 0;border-radius:.8em;background:white;color:#0d4236;line-height:1.25;font-weight:800;font-size:.84em;word-break:keep-all}
+#grid img{width:47%;border-radius:1em}
+#grid small{display:block;font-weight:650;color:#147559;margin-top:.55em;font-size:.93em}
+#next{font-weight:700;color:#ffdfa2}
+#guest{position:absolute;z-index:2;top:50%;left:50%;transform:translateX(-50%);font-size:.82em;line-height:1.75;padding:0 .85em;color:#173b33;background:#ffe2a2;border-radius:2em;white-space:nowrap;font-weight:700}
+#cancelOrder{position:absolute;right:3%;top:2.4%;z-index:6;background:#133d40;color:#fff8e8;border:1px solid #b2f0dc88;border-radius:2em;min-height:44px;padding:.5em .85em;font-size:.9em;font-weight:700}
+#board header{padding-right:6.1em}
+#checkOrder{position:absolute;z-index:3;top:51%;bottom:3%;left:4%;right:4%;background:#fff8e8;color:#12382f;border-radius:1.1em;padding:.9em 1.05em;display:flex;flex-direction:column;text-align:left;box-shadow:0 .24em #06493655;font-variant-numeric:tabular-nums}
+#checkOrder h2{margin:0;font-size:1.19em;letter-spacing:-.05em}
+#checkItems{overflow:auto;flex:1;min-height:0}
+.checkRow{display:grid;grid-template-columns:24% 1fr auto;align-items:center;gap:.52em;min-height:100%;padding:.35em 0}
+.checkRow img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:.65em;background:white}
+.checkRow small{display:block;font-size:.78em;margin-top:.2em;color:#41675e}
+#checkOrder.multi{top:47.5%;bottom:2%;padding:.7em .85em}
+#checkOrder.multi .checkRow{grid-template-columns:17% 1fr auto;min-height:0;gap:.45em;padding:.26em 0;font-size:.93em}
+#checkOrder.multi .checkRow+.checkRow{border-top:1px solid #d6dfd3}
+#checkOrder.multi .checkRow img{max-height:8.4dvh}
+#checkOrder.multi .checkRow small{font-size:.89em;margin-top:.08em}
+#checkOrder.multi #checkQuestion{margin-top:.35em;padding:.43em 0}
+#checkOrder.multi #checkTotal{padding-top:.28em}
+#checkTotal{display:flex;align-items:center;justify-content:space-between;border-top:2px dashed #abc4b8;padding-top:.52em;font-weight:700}
+#checkTotal strong{font-size:1.38em}
+#checkQuestion{text-align:center;margin:.55em 0 0;background:#105443;color:white;padding:.57em .1em;border-radius:.6em;font-weight:750;font-size:1.03em}
+</style>
+<body>
+<div id="shop" data-face="welcome">
+<button id="cancelOrder" type="button">주문 취소</button>
+<section id="checkOrder" hidden aria-live="polite">
+  <h2>주문 확인</h2>
+  <div id="checkItems"></div>
+  <div id="checkTotal">합계<strong id="sum"></strong></div>
+  <p id="checkQuestion">이렇게 주문하신 게 맞나요?</p>
+</section>
+<button id="openMenu" aria-label="메뉴판"><svg viewBox="0 0 24 24"><path d="M4 6H20M4 12H20M4 18H20"/></svg></button>
+<button id="mic" aria-pressed="false" aria-label="메뉴 말하기"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"/></svg></button>
+<div id="board" hidden><header>삐쭉이 카페<button id="close" aria-label="메뉴 닫기">닫기</button></header><div id="grid"></div><button id="next">오늘의 추천 보기 →</button></div>
+<div id="head">
+<svg id="cap" viewBox="0 0 640 210" aria-hidden="true">
+ <defs>
+  <linearGradient id="capcloth" x2=".15" y2="1"><stop stop-color="#26a781"/><stop offset="1" stop-color="#07664f"/></linearGradient>
+  <linearGradient id="brim" x2="0" y2="1"><stop stop-color="#28b78b"/><stop offset="1" stop-color="#0f7059"/></linearGradient>
+ </defs>
+ <ellipse cx="320" cy="30" rx="21" ry="11" fill="#eec587"/>
+ <path d="M101 163Q108 30 320 30T539 163Z" fill="url(#capcloth)"/>
+ <path d="M195 152Q202 50 311 32M445 152Q438 50 329 32" fill="none" stroke="#86d6b1" stroke-width="2" opacity=".55" stroke-dasharray="6 6"/>
+ <path d="M96 146Q320 104 544 146Q596 181 553 193Q320 161 87 193Q44 181 96 146" fill="#053e35"/>
+ <path d="M99 142Q320 100 541 142Q598 176 549 182Q320 148 91 182Q42 176 99 142" fill="url(#brim)" stroke="#42bc92" stroke-width="3"/>
+ <path d="M85 171Q320 135 555 171" fill="none" stroke="#99e0b7" opacity=".8" stroke-width="2.4" stroke-dasharray="6 5"/>
+ <g fill="none" stroke="#ffe9b1" stroke-width="6" stroke-linecap="round">
+ <path d="M287 80H347V89Q347 113 317 113T287 89Z M348 84Q377 80 354 100H345 M307 68Q313 62 307 55 M326 68Q332 62 326 55"/>
+ </g>
+</svg>
+<svg id="face" viewBox="0 0 640 360" aria-hidden="true">
+ <defs>
+ <linearGradient id="aqua" x2=".2" y2="1"><stop stop-color="#d1fffa"/><stop offset=".38" stop-color="#5bfff0"/><stop offset="1" stop-color="#25c6f3"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#00e2fe" stop-opacity=".47"/><stop offset="1" stop-color="#00bde9" stop-opacity="0"/></radialGradient>
+ <g id="open"><rect x="-72" y="-98" width="144" height="196" rx="72" fill="url(#aqua)" stroke="#9cfaf1" stroke-width="3"/><ellipse cx="-26" cy="-53" rx="20" ry="14" fill="white" transform="rotate(-32 -26 -53)"/><circle cx="-46" cy="-20" r="7" fill="white"/></g>
+ <g id="pink"><ellipse rx="42" ry="14" fill="#ff98ad"/><path d="M-18 5l5-10M-3 5l5-10M12 5l5-10" stroke="#ffcfcc" stroke-width="4" stroke-linecap="round"/></g>
+ </defs>
+ <g fill="url(#halo)"><circle cx="180" cy="155" r="170"/><circle cx="460" cy="155" r="170"/></g>
+ <g id="eyes"><g class="lid">
+ <g transform="translate(180 154)"><g class="eye"><use href="#open"/></g></g><g transform="translate(460 154)"><g class="eye"><use href="#open"/></g></g>
+ <path class="arc" d="M105 174Q174 58 250 158M390 158Q466 58 535 174" fill="none" stroke="#79fff0" stroke-width="28" stroke-linecap="round"/>
+ </g></g>
+ <use class="blush" href="#pink" x="112" y="262"/><use class="blush" href="#pink" x="528" y="262"/>
+ <path d="M295 235Q320 265 345 235" stroke="#91f6ed" stroke-width="9" fill="none" stroke-linecap="round"/>
+</svg>
+</div>
+<svg id="apron" viewBox="0 0 640 530" preserveAspectRatio="none" aria-hidden="true">
+ <defs><linearGradient id="cloth" x2=".22" y2="1"><stop stop-color="#159673"/><stop offset="1" stop-color="#075341"/></linearGradient>
+ <radialGradient id="button" cx=".28" cy=".23" r=".8"><stop stop-color="#fff0b5"/><stop offset="1" stop-color="#ce903c"/></radialGradient></defs>
+ <path d="M0 0L227 72H413L640 0V530H0Z" fill="#f8ebcd"/>
+ <path d="M160 17L251 95L320 72L389 95L480 17L392 134H248Z" fill="#fff8e8"/>
+ <path d="M90 14L120 130M550 14L520 130" stroke="#178b68" stroke-width="49"/>
+ <path d="M0 185L94 65Q320 80 546 65L640 185V530H0Z" fill="url(#cloth)"/>
+ <path d="M0 204L103 80Q320 94 537 80L640 204" stroke="#8fdaba" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
+ <g fill="url(#button)"><circle cx="111" cy="70" r="15"/><circle cx="529" cy="70" r="15"/></g>
+</svg>
+<div id="guest" hidden>손님 “라테 있어요?”</div>
+<div id="bubble" aria-live="polite"></div>
+<div id="below">
+<div id="sign">삐쭉이 카페<small>PPIJJUK COFFEE</small></div>
+<div id="offer" hidden>
+<img id="product" alt=""><div><small id="detail"></small><b id="name"></b><em id="note"></em><strong id="price"></strong></div>
+</div>
+<div id="pay" hidden><img id="payProduct" hidden style="max-width:24%;max-height:90%;object-fit:contain" alt=""><div><b>아래 카드 투입구</b><small>결제 시연 · 실제 청구 없음</small></div>
+<svg viewBox="0 0 190 180" aria-hidden="true">
+ <g transform="rotate(-14 70 70)"><rect x="10" y="22" width="109" height="71" rx="10" fill="#ffe09a"/><rect x="22" y="43" width="22" height="16" rx="4" fill="#a96735"/><path d="M81 43q9 9 0 17m7-23q16 15 0 29m7-35q23 20 0 41" fill="none" stroke="#59422a" stroke-width="4" stroke-linecap="round"/></g>
+ <path d="M22 170L21 124Q7 110 21 92L48 66Q61 55 69 66Q74 74 59 89L84 88Q104 87 109 106V130Q109 144 85 153V170" fill="#ffc293" stroke="#123d36" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M142 72V166M111 135L142 166L173 135" fill="none" stroke="#fff5cf" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
+<div id="bill" hidden><small>시연 영수증 · 실제 청구 없음</small><div><span id="item">카드 결제</span><span id="subtotal"></span></div><strong>처리 상태<span id="total">완료</span></strong></div>
+</div>
+</div>
+<script src="menu.js?v=temperature"></script>
+<script src="conversation.js?v=cart1"></script>
+<script type="module" src="presence.js?v=near1"></script>
+</body>
+</html>

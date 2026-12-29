@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.bugcity.slotprobe">
+    <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="30"/>
+    <queries><package android:name="com.sunmi.pay.hardware_v3"/></queries>
+    <uses-permission android:name="com.sunmi.perm.ICC"/>
+    <application android:allowBackup="false" android:label="SlotProbe"/>
+    <instrumentation android:name=".Probe" android:targetPackage="io.bugcity.slotprobe"/>
+</manifest>
